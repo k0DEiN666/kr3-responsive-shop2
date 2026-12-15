@@ -73,22 +73,12 @@
 контакты и отсутствие горизонтального скролла всей страницы.
 
 ## Lighthouse
-
-Нужно проверить категории Accessibility как минимум для страниц:
-
-- `index.html`;
-- `catalog.html`;
-- `order.html`.
-
-Сохранить реальные отчёты в папке `lighthouse/`.
+Реальные отчёты в папке `lighthouse/`.
 Например:
 
 - `lighthouse/index-accessibility.html`;
 - `lighthouse/catalog-accessibility.html`;
 - `lighthouse/order-accessibility.html`.
-
-Отчёты в папку проекта пока не включены — их нужно создать
-после проверки сайта в Lighthouse.
 
 ## GitHub Pages
 
