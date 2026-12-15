@@ -1,0 +1,473 @@
+/* Это базовые стили. Они работают и на маленьком экране. */
+
+/* Для всех элементов задаём предсказуемый расчёт ширины. */
+* {
+    box-sizing: border-box;
+}
+
+/* Настраиваем общий шрифт и цвет текста. */
+body {
+    margin: 0;
+    color: #111111;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Изображения и видео не должны становиться шире родителя. */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Контейнер не даёт содержимому прилипнуть к краям экрана. */
+.container {
+    width: calc(100% - 32px);
+    max-width: 1200px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Ссылки оставляем подчёркнутыми, чтобы было понятно, что это ссылки. */
+a {
+    color: #0645ad;
+}
+
+/* Ссылка становится заметной при наведении мыши. */
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* У интерактивных элементов есть заметная рамка при фокусе клавиатуры. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #a54500;
+    outline-offset: 3px;
+}
+
+/* Все элементы формы используют шрифт страницы. */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Эта ссылка скрыта, пока пользователь не перейдёт к ней клавиатурой. */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: -10000px;
+    z-index: 10;
+    padding: 10px;
+    color: #111111;
+    background: #ffffff;
+    border: 2px solid #111111;
+}
+
+/* Когда ссылка получает фокус, она появляется на экране. */
+.skip-link:focus {
+    left: 8px;
+}
+
+/* Оформление шапки сайта. */
+.site-header {
+    background: #eeeeee;
+    border-bottom: 1px solid #555555;
+}
+
+/* В шапке находятся логотип, кнопка меню и навигация. */
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Название магазина показывается как обычная ссылка. */
+.site-logo {
+    color: #111111;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Кнопка меню видна на маленьких экранах. */
+.menu-button {
+    min-height: 44px;
+    margin-left: auto;
+    padding: 8px 12px;
+    color: #111111;
+    background: #ffffff;
+    border: 1px solid #444444;
+    cursor: pointer;
+}
+
+/* Навигация занимает отдельную строку на маленьком экране. */
+.site-nav {
+    width: 100%;
+}
+
+/* Список ссылок меню без стандартных маркеров. */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Ссылки меню имеют рамку и удобную высоту для нажатия. */
+.menu-list a {
+    display: block;
+    min-height: 44px;
+    padding: 10px;
+    color: #111111;
+    background: #ffffff;
+    border: 1px solid #777777;
+}
+
+/* Текущая страница выделяется жирным текстом. */
+.menu-list a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Если JavaScript работает, мобильное меню закрыто до нажатия кнопки. */
+.js .site-nav {
+    display: none;
+}
+
+/* Этот класс открывает меню после нажатия кнопки. */
+.js .site-nav.is-open {
+    display: block;
+}
+
+/* Для заголовков оставляем обычный размер и небольшой отступ. */
+h1 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* У остальных заголовков тоже сохраняем простую структуру. */
+h2 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+/* Главный блок страницы складывается в одну колонку на маленьком экране. */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid #777777;
+}
+
+/* Элементы hero-блока не должны растягивать сетку. */
+.hero > * {
+    min-width: 0;
+}
+
+/* У картинки есть рамка и подпись. */
+.hero-picture {
+    margin: 0;
+}
+
+/* Картинка hero-блока занимает доступную ширину. */
+.hero-picture img {
+    display: block;
+    width: 100%;
+    border: 1px solid #aaaaaa;
+}
+
+/* Подпись под изображением делаем чуть меньше основного текста. */
+.hero-picture figcaption,
+.product-photo figcaption {
+    margin-top: 6px;
+    font-size: 0.9rem;
+}
+
+/* Кнопки могут переноситься на новую строку. */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Общий вид ссылок-кнопок и настоящих кнопок. */
+.button {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 14px;
+    color: #111111;
+    text-align: center;
+    text-decoration: none;
+    background: #e5e5e5;
+    border: 1px solid #444444;
+    cursor: pointer;
+}
+
+/* При наведении кнопка немного меняет цвет. */
+.button:hover {
+    color: #111111;
+    background: #d4d4d4;
+}
+
+/* Второй вариант кнопки отличается только серым фоном. */
+.button-secondary {
+    background: #f5f5f5;
+}
+
+/* Обычный раздел страницы имеет вертикальные отступы. */
+.page-section {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+/* Сетки преимуществ и товаров начинаются с одной колонки. */
+.benefit-grid,
+.product-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* Карточки имеют простую рамку и внутренний отступ. */
+.benefit-card,
+.product-card,
+.filter-panel,
+.contact-block {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #777777;
+}
+
+/* Картинки товаров не выходят за пределы карточки. */
+.product-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: #eeeeee;
+    border: 1px solid #aaaaaa;
+}
+
+/* Заголовок карточки товара немного отделён от изображения. */
+.product-card h3 {
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+/* Каталог на маленьком экране начинается с одной колонки. */
+.catalog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* Боковая панель и список товаров могут сжиматься. */
+.catalog-layout > *,
+.catalog-results {
+    min-width: 0;
+}
+
+/* Поля фильтра располагаются друг под другом. */
+.filter-form {
+    display: grid;
+    gap: 12px;
+}
+
+/* У поля формы есть отступ от следующего поля. */
+.form-field {
+    min-width: 0;
+}
+
+/* Подписи полей показываются над полями ввода. */
+.form-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Поля формы занимают доступную ширину. */
+.form-field input,
+.form-field select,
+.form-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    color: #111111;
+    background: #ffffff;
+    border: 1px solid #555555;
+    border-radius: 0;
+}
+
+/* Поле комментария можно растягивать только по высоте. */
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Форма заказа и обратной связи имеет рамку. */
+.simple-form {
+    max-width: 850px;
+    padding: 16px;
+    border: 1px solid #777777;
+}
+
+/* На маленьком экране поля формы идут в одну колонку. */
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* У чекбокса есть собственное расположение рядом с подписью. */
+.checkbox-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Чекбокс достаточно крупный для нажатия пальцем. */
+.checkbox-line input {
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin-top: 3px;
+    flex: 0 0 auto;
+}
+
+/* Статус формы оставляет место для сообщения от JavaScript. */
+.form-status {
+    min-height: 24px;
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+/* Простое информационное сообщение. */
+.notice {
+    padding: 12px;
+    background: #eeeeee;
+    border: 1px solid #777777;
+}
+
+/* Таблица прокручивается внутри этого блока, а не вместе со всей страницей. */
+.table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* У таблицы есть минимальная ширина, поэтому она может прокручиваться внутри блока. */
+.product-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+/* Заголовок таблицы выравнивается по левому краю. */
+.product-table caption {
+    padding: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+
+/* У ячеек таблицы есть рамки и отступы. */
+.product-table th,
+.product-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #555555;
+}
+
+/* Страница товара начинается с одной колонки. */
+.product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+/* Фотография товара не добавляет лишние внешние отступы. */
+.product-photo {
+    min-width: 0;
+    margin: 0;
+}
+
+/* Изображение товара не выходит за ширину своей колонки. */
+.product-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #777777;
+}
+
+/* Контактная информация и форма начинаются в одной колонке. */
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+/* Длинный адрес электронной почты может переноситься. */
+.contact-block {
+    overflow-wrap: anywhere;
+}
+
+/* У элемента address убираем стандартный курсив браузера. */
+address {
+    font-style: normal;
+}
+
+/* Подвал отделён от основного содержимого рамкой. */
+.site-footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    background: #eeeeee;
+    border-top: 1px solid #555555;
+}
+
+/* Элементы подвала могут переноситься на новую строку. */
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Убираем нижний отступ у текста в подвале. */
+.footer-inner p {
+    margin: 0;
+}
+
+/* Правило нужно для JavaScript-фильтра и сообщений без результатов. */
+[hidden] {
+    display: none !important;
+}
+
+/* Длинные слова и адреса не должны растягивать всю страницу. */
+p,
+a,
+td,
+th {
+    overflow-wrap: anywhere;
+}

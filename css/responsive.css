@@ -1,0 +1,129 @@
+/* Адаптивные правила написаны по принципу Mobile First. */
+
+/* На ширине от 430 пикселей немного увеличиваем поля по краям. */
+@media (min-width: 430px) {
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .hero {
+        padding: 20px;
+    }
+}
+
+/* На планшетной ширине карточки начинают располагаться в две колонки. */
+@media (min-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Стили для планшета и небольшого компьютера. */
+@media (min-width: 768px) {
+    /* На широком экране контейнер занимает большую часть страницы. */
+    .container {
+        width: 92%;
+    }
+
+    /* Логотип и навигация размещаются в одной строке. */
+    .header-inner {
+        flex-wrap: nowrap;
+    }
+
+    /* Кнопка мобильного меню на широком экране не нужна. */
+    .menu-button {
+        display: none;
+    }
+
+    /* Навигация всегда видна на широком экране. */
+    .site-nav,
+    .js .site-nav {
+        display: block;
+        width: auto;
+    }
+
+    /* Меню располагается справа от названия магазина. */
+    .site-nav {
+        margin-left: auto;
+    }
+
+    /* Ссылки меню располагаются горизонтально. */
+    .menu-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    /* Главный блок превращается в две колонки. */
+    .hero {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+
+    /* Фильтр каталога становится боковой колонкой. */
+    .catalog-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+    }
+
+    /* Описание и изображение товара располагаются рядом. */
+    .product-detail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    /* Поля формы располагаются в две колонки. */
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Контактная информация и форма находятся рядом. */
+    .contact-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Стили для небольшого desktop-экрана. */
+@media (min-width: 1024px) {
+    .container {
+        width: 90%;
+    }
+
+    /* На широком экране карточки товаров располагаются в три колонки. */
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Преимущества также располагаются в три колонки. */
+    .benefit-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Немного увеличиваем место для фильтра. */
+    .catalog-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+}
+
+/* Стили для широкого экрана. */
+@media (min-width: 1440px) {
+    /* Не даём контенту растягиваться бесконечно. */
+    .container {
+        max-width: 1200px;
+    }
+
+    /* На очень широком экране товары располагаются в четыре колонки. */
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Убираем плавную прокрутку, если пользователь отключил анимацию в системе. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

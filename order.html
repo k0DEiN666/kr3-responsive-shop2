@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег необходим для адаптивного отображения на телефоне. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Заказ — ТехноСклад</title>
+
+    <!-- Основные стили проекта. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Адаптивные стили подключаются после style.css. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Скрипт управляет меню и выводит сообщение после формы. -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Ссылка для перехода к основному содержимому. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Шапка сайта. -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Кнопка для мобильного меню. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <!-- Навигационные ссылки. -->
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html">Товар</a></li>
+                    <li><a href="order.html" aria-current="page">Заказ</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы заказа. -->
+    <main class="container" id="main-content" tabindex="-1">
+        <h1>Форма заказа</h1>
+
+        <p class="notice">
+            Это учебная форма. Она проверяет обязательные поля,
+            но не отправляет данные на сервер.
+        </p>
+
+        <!-- Поля расположены в одну колонку на мобильном и в две на широком экране. -->
+        <form class="simple-form js-local-form" action="#" method="get">
+            <div class="form-grid">
+
+                <!-- Поле имени. -->
+                <div class="form-field">
+                    <label for="order-name">Имя</label>
+                    <input id="order-name"
+                           name="name"
+                           type="text"
+                           autocomplete="name"
+                           required>
+                </div>
+
+                <!-- Поле электронной почты. -->
+                <div class="form-field">
+                    <label for="order-email">E-mail</label>
+                    <input id="order-email"
+                           name="email"
+                           type="email"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <!-- Поле телефона. -->
+                <div class="form-field">
+                    <label for="order-phone">Телефон</label>
+                    <input id="order-phone"
+                           name="phone"
+                           type="tel"
+                           autocomplete="tel"
+                           required>
+                </div>
+
+                <!-- Список товаров для заказа. -->
+                <div class="form-field">
+                    <label for="order-product">Товар или тема заявки</label>
+                    <select id="order-product" name="product" required>
+                        <option value="" selected disabled>Выберите товар</option>
+                        <option value="mouse">Мышь проводная</option>
+                        <option value="keyboard">Клавиатура USB</option>
+                        <option value="headphones">Наушники</option>
+                        <option value="usb-hub">USB-хаб</option>
+                        <option value="question">Общий вопрос</option>
+                    </select>
+                </div>
+
+                <!-- Комментарий занимает всю ширину формы на большом экране. -->
+                <div class="form-field form-field-wide">
+                    <label for="order-comment">Комментарий</label>
+                    <textarea id="order-comment"
+                              name="comment"
+                              rows="5"></textarea>
+                </div>
+
+                <!-- Чекбокс нужен для согласия на обработку данных. -->
+                <div class="form-field form-field-wide">
+                    <div class="checkbox-line">
+                        <input id="order-agreement"
+                               name="agreement"
+                               type="checkbox"
+                               value="yes"
+                               required>
+                        <label for="order-agreement">
+                            Я согласен на обработку данных
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Кнопка отправки формы. -->
+                <div class="form-field form-field-wide">
+                    <button class="button" type="submit">Отправить заявку</button>
+                </div>
+            </div>
+
+            <!-- JavaScript помещает сюда сообщение о проверке формы. -->
+            <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <!-- Подвал страницы. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="contacts.html">Контакты</a>
+        </div>
+    </footer>
+</body>
+</html>

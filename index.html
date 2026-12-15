@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег нужен, чтобы мобильный браузер использовал ширину устройства. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Главная — ТехноСклад</title>
+
+    <!-- Основные стили сайта. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Адаптивные стили подключаются после основных. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Этот файл открывает мобильное меню и управляет фильтром. -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Эта ссылка позволяет перейти сразу к содержимому страницы с клавиатуры. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Шапка с названием сайта и навигацией. -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <!-- Нажатие на название возвращает на главную страницу. -->
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Этой кнопкой открывается меню на маленьком экране. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <!-- Главная навигация сайта. -->
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html" aria-current="page">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html">Товар</a></li>
+                    <li><a href="order.html">Заказ</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы. -->
+    <main class="container" id="main-content" tabindex="-1">
+
+        <!-- Главный блок сайта с кратким текстом и изображением. -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-text">
+                <h1 id="hero-title">Магазин компьютерных аксессуаров</h1>
+
+                <p>
+                    В магазине есть простые товары для компьютера:
+                    мыши, клавиатуры и наушники.
+                </p>
+
+                <div class="button-row">
+                    <a class="button" href="catalog.html">Открыть каталог</a>
+                    <a class="button button-secondary" href="order.html">Оставить заявку</a>
+                </div>
+            </div>
+
+            <!-- Это изображение показывает, что сайт использует responsive images. -->
+            <figure class="hero-picture">
+                <img
+                    src="images/mouse-960.svg"
+                    srcset="images/mouse-480.svg 480w,
+                            images/mouse-960.svg 960w"
+                    sizes="(max-width: 767px) 92vw, 45vw"
+                    alt="Иллюстрация проводной компьютерной мыши"
+                    width="960"
+                    height="640">
+                <figcaption>Пример товара из каталога</figcaption>
+            </figure>
+        </section>
+
+        <!-- Три простых блока с преимуществами магазина. -->
+        <section class="page-section" aria-labelledby="benefits-title">
+            <h2 id="benefits-title">Информация о магазине</h2>
+
+            <div class="benefit-grid">
+                <article class="benefit-card">
+                    <h3>Каталог товаров</h3>
+                    <p>Все товары находятся на странице каталога.</p>
+                </article>
+
+                <article class="benefit-card">
+                    <h3>Форма заказа</h3>
+                    <p>На сайте есть отдельная форма для заявки.</p>
+                </article>
+
+                <article class="benefit-card">
+                    <h3>Адаптивные страницы</h3>
+                    <p>Страницы меняют расположение блоков на маленьких экранах.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Карточки популярных товаров. -->
+        <section class="page-section" aria-labelledby="popular-title">
+            <h2 id="popular-title">Популярные товары</h2>
+
+            <div class="product-grid">
+                <article class="product-card">
+                    <img
+                        src="images/mouse-480.svg"
+                        srcset="images/mouse-480.svg 480w,
+                                images/mouse-960.svg 960w"
+                        sizes="(max-width: 599px) 92vw,
+                               (max-width: 1023px) 45vw,
+                               30vw"
+                        alt="Иллюстрация проводной мыши USB"
+                        width="480"
+                        height="320"
+                        loading="lazy">
+
+                    <h3>Мышь проводная</h3>
+                    <p>Проводная компьютерная мышь с USB-подключением.</p>
+                    <p><strong>850 ₽</strong></p>
+                    <a class="button" href="product.html">Подробнее</a>
+                </article>
+
+                <article class="product-card">
+                    <img
+                        src="images/keyboard.svg"
+                        alt="Иллюстрация компьютерной клавиатуры"
+                        width="600"
+                        height="400"
+                        loading="lazy">
+
+                    <h3>Клавиатура USB</h3>
+                    <p>Обычная клавиатура для домашнего компьютера.</p>
+                    <p><strong>1 500 ₽</strong></p>
+                    <a class="button" href="product.html">Подробнее</a>
+                </article>
+
+                <article class="product-card">
+                    <img
+                        src="images/headphones.svg"
+                        alt="Иллюстрация проводных наушников"
+                        width="600"
+                        height="400"
+                        loading="lazy">
+
+                    <h3>Наушники</h3>
+                    <p>Проводные наушники для компьютера.</p>
+                    <p><strong>2 200 ₽</strong></p>
+                    <a class="button" href="product.html">Подробнее</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал с ссылкой на контакты. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="contacts.html">Контакты</a>
+        </div>
+    </footer>
+</body>
+</html>

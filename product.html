@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Этот тег задаёт ширину страницы по ширине экрана. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мышь проводная — ТехноСклад</title>
+
+    <!-- Подключаем основные стили. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Подключаем адаптивные стили после основных. -->
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Этот скрипт нужен для мобильной навигации. -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- Ссылка пропускает повторяющуюся навигацию. -->
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+    <!-- Верхняя часть сайта. -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="site-logo" href="index.html">ТехноСклад</a>
+
+            <!-- Кнопка открывает мобильное меню. -->
+            <button class="menu-button"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="site-menu">
+                Меню
+            </button>
+
+            <!-- Навигация по страницам магазина. -->
+            <nav class="site-nav" id="site-menu" aria-label="Основная навигация">
+                <ul class="menu-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="product.html" aria-current="page">Товар</a></li>
+                    <li><a href="order.html">Заказ</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы товара. -->
+    <main class="container" id="main-content" tabindex="-1">
+        <div class="product-detail">
+
+            <!-- Иллюстрация товара меняет источник в зависимости от ширины экрана. -->
+            <figure class="product-photo">
+                <img
+                    src="images/mouse-960.svg"
+                    srcset="images/mouse-480.svg 480w,
+                            images/mouse-960.svg 960w"
+                    sizes="(max-width: 767px) 92vw, 45vw"
+                    alt="Иллюстрация проводной компьютерной мыши"
+                    width="960"
+                    height="640">
+                <figcaption>Проводная мышь с USB-подключением</figcaption>
+            </figure>
+
+            <!-- Информация о товаре находится рядом с изображением на широком экране. -->
+            <section class="product-description" aria-labelledby="product-title">
+                <h1 id="product-title">Мышь проводная USB</h1>
+
+                <p>
+                    Простая проводная мышь для домашнего или учебного компьютера.
+                    Подключается к компьютеру через USB-порт.
+                </p>
+
+                <p><strong>Цена: 850 ₽</strong></p>
+
+                <p>Товар есть в наличии.</p>
+
+                <div class="button-row">
+                    <a class="button" href="order.html">Оформить заказ</a>
+                    <a class="button button-secondary" href="catalog.html">Вернуться в каталог</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Таблица помещена в контейнер с собственной прокруткой. -->
+        <section class="page-section" aria-labelledby="specifications-title">
+            <h2 id="specifications-title">Характеристики</h2>
+
+            <div class="table-wrapper">
+                <table class="product-table">
+                    <caption>Характеристики проводной мыши</caption>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Тип подключения</th>
+                            <td>USB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Тип товара</th>
+                            <td>Проводная мышь</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Цвет</th>
+                            <td>Чёрный</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Количество кнопок</th>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Цена</th>
+                            <td>850 ₽</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал страницы. -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>ТехноСклад — учебный интернет-магазин.</p>
+            <a href="contacts.html">Контакты</a>
+        </div>
+    </footer>
+</body>
+</html>
